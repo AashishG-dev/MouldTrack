@@ -1,0 +1,23 @@
+MouldTrack project v1.0.6 — Max Solid
+
+Contents
+- src/          Windows desktop app (Electron): main.js, app.js, styles, icons, built-in server
+- server/       Standalone cloud server (for the later Oracle/cloud move)
+- test/         7 test suites (data, sync, offline-merge, session, recovery, sample-remove, lanips)
+- package.json / package-lock.json / installer.nsi / README.md
+- docs/         Test guide, staff rollout pack, Day-1 data sheet, cloud deploy guide, Phase 2 spec, screenshot analysis, plans
+
+Not included (regenerated, would add ~2.3 GB)
+- node_modules/  -> run: npm install
+- dist/          -> built EXEs; the ready installer is MouldTrack-Setup-1.0.6.exe (sent separately)
+
+Build on Windows (Node.js LTS required)
+  npm install
+  npm start          (run the app)
+  npm run check      (syntax check)
+  npm run pack:win   (build installer + portable EXE into dist/)
+
+Note on icons: src/icon.ico and src/icon.png are binary files and could not be
+uploaded through the GitHub connector (text-only snapshot). src/icon.svg is a
+text placeholder. Before `npm run pack:win`, add any icon.ico at src/icon.ico
+(or remove the "icon" fields from package.json) — the app itself runs without it.

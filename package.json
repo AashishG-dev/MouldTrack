@@ -1,0 +1,53 @@
+{
+  "author": "MouldTrack",
+  "build": {
+    "appId": "com.mouldtrack.app",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "oneClick": false,
+      "perMachine": false,
+      "shortcutName": "MouldTrack"
+    },
+    "portable": {
+      "artifactName": "MouldTrack-Portable-${version}.exe"
+    },
+    "productName": "MouldTrack",
+    "win": {
+      "artifactName": "MouldTrack-Setup-${version}.exe",
+      "signAndEditExecutable": false,
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "src/icon.ico"
+    }
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "description": "MouldTrack \u2014 Mould Manufacturing Management (Windows desktop)",
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "license": "UNLICENSED",
+  "main": "src/main.js",
+  "name": "mouldtrack",
+  "scripts": {
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/data.js && node --check src/app.js && node --check src/lanips.js && node --check src/server.js && node --check src/server-store.js && node --check src/zip.js && node --check src/settings-store.js",
+    "pack:portable": "electron-builder --win portable",
+    "pack:win": "electron-builder --win nsis portable",
+    "start": "electron .",
+    "test": "node test/data.test.js"
+  },
+  "version": "1.0.6"
+}

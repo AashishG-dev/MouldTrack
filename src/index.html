@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http: https:;">
+<title>MouldTrack — Mould Manufacturing Management</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="appRoot">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">MT</div>
+      <div>
+        <div class="brand-name">MouldTrack</div>
+        <div class="brand-sub">Mould Manufacturing Management</div>
+      </div>
+    </div>
+    <nav class="nav" id="sideNav">
+      <button data-nav="dashboard" class="nav-item active"><span class="nav-ic">⌂</span> Dashboard</button>
+      <button data-nav="moulds" class="nav-item"><span class="nav-ic">▦</span> Moulds / Projects</button>
+      <button data-nav="newmould" class="nav-item"><span class="nav-ic">＋</span> New Mould (PO)</button>
+      <button data-nav="lifecycle" class="nav-item"><span class="nav-ic">✎</span> Design &amp; Approval</button>
+      <button data-nav="jobcard" class="nav-item"><span class="nav-ic">▤</span> Mould Job Card</button>
+      <button data-nav="machines" class="nav-item"><span class="nav-ic">⚙</span> Machine Loading</button>
+      <button data-nav="tasks" class="nav-item"><span class="nav-ic">✓</span> My Tasks</button>
+      <button data-nav="approvals" class="nav-item"><span class="nav-ic">✔</span> Approvals <span class="nav-badge" id="approvalBadge"></span></button>
+      <button data-nav="users" class="nav-item"><span class="nav-ic">👥</span> Users</button>
+      <button data-nav="reports" class="nav-item"><span class="nav-ic">▥</span> Reports</button>
+      <button data-nav="settings" class="nav-item"><span class="nav-ic">⚒</span> Settings / Master Data</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="company-name" id="sidebarCompany">Max Solid</div>
+      <div class="company-tag" id="sidebarTagline">Moulds • Tools • Precision Components</div>
+      <div class="sample-note">Sample mould data — replace with real moulds</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title" id="screenTitle">Dashboard</div>
+      <div class="search-wrap">
+        <input id="globalSearch" type="text" placeholder="Search Mould No, Part, PO, Customer..." autocomplete="off">
+        <div id="searchResults" class="search-results hidden"></div>
+      </div>
+      <span id="syncStatus" class="sync-status">Connecting…</span>
+      <div class="bell-wrap">
+        <button id="bellBtn" class="bell-btn" title="Notifications">🔔<span class="bell-badge hidden" id="bellBadge">0</span></button>
+        <div id="notifPanel" class="notif-panel hidden"></div>
+      </div>
+      <div class="user-chip"><span class="avatar" id="userAvatar">MS</span><span><span id="userLabel">—</span><span class="user-role" id="userRole"></span></span></div>
+      <button id="logoutBtn" class="btn btn-sm">Logout</button>
+    </header>
+    <div id="offlineBanner" class="offline-banner hidden"></div>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<div id="setupRoot" class="setup-root hidden"></div>
+<div id="printArea" class="print-only"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="data.js"></script>
+<script src="qrcode-lib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

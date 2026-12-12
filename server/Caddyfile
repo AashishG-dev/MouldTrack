@@ -1,0 +1,4 @@
+# Replace with your real domain. Caddy gets a free Let's Encrypt HTTPS certificate automatically.
+mouldtrack.maxsolid.example {
+    reverse_proxy localhost:4310
+}
